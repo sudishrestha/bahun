@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bahun_priest_tree" model="ir.ui.view">
+        <field name="name">bahun.priest.tree</field>
+        <field name="model">bahun.priest</field>
+        <field name="arch" type="xml">
+            <tree string="Priests">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="city"/>
+                <field name="hourly_rate"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="verified" widget="boolean_toggle"/>
+                <field name="rating_avg"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bahun_priest_form" model="ir.ui.view">
+        <field name="name">bahun.priest.form</field>
+        <field name="model">bahun.priest</field>
+        <field name="arch" type="xml">
+            <form string="Priest">
+                <header>
+                    <button name="toggle_active" type="object" string="Archive"
+                            invisible="not active"/>
+                    <button name="toggle_active" type="object" string="Unarchive"
+                            invisible="active"/>
+                </header>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Priest name"/></h1>
+                        <h3>
+                            <field name="verified" widget="boolean_toggle"/>
+                            <span> Verified</span>
+                        </h3>
+                    </div>
+                    <group>
+                        <group string="Contact">
+                            <field name="partner_id"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                            <field name="city"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="Pricing">
+                            <field name="currency_id" groups="base.group_multi_currency"/>
+                            <field name="hourly_rate"/>
+                        </group>
+                        <group string="Location">
+                            <field name="location_lat"/>
+                            <field name="location_lng"/>
+                        </group>
+                        <group string="Stats">
+                            <field name="rating_avg"/>
+                            <field name="booking_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Bio">
+                            <field name="bio" placeholder="Background, lineage, languages spoken..."/>
+                        </page>
+                        <page string="Categories">
+                            <field name="category_ids" widget="many2many_tags"
+                                   options="{'color_field': 'color'}"/>
+                        </page>
+                        <page string="Per-category Pricing">
+                            <field name="pricing_ids">
+                                <tree editable="bottom">
+                                    <field name="category_id"/>
+                                    <field name="price"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="note"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Availability">
+                            <field name="availability_ids">
+                                <tree editable="bottom">
+                                    <field name="start_datetime"/>
+                                    <field name="end_datetime"/>
+                                    <field name="status"/>
+                                    <field name="note"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bahun_priest_kanban" model="ir.ui.view">
+        <field name="name">bahun.priest.kanban</field>
+        <field name="model">bahun.priest</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="image"/>
+                <field name="hourly_rate"/>
+                <field name="currency_id"/>
+                <field name="verified"/>
+                <field name="city"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record">
+                            <div class="o_kanban_image">
+                                <img t-att-src="kanban_image('bahun.priest','image',record.id.raw_value)"
+                                     alt="Priest"
+                                     style="width:64px;height:64px;border-radius:50%;object-fit:cover;"/>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <strong><field name="name"/></strong>
+                                <div t-if="record.verified.raw_value" class="text-success">
+                                    Verified
+                                </div>
+                                <div><field name="city"/></div>
+                                <div><field name="hourly_rate" widget="monetary"/> / hr</div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_bahun_priest_search" model="ir.ui.view">
+        <field name="name">bahun.priest.search</field>
+        <field name="model">bahun.priest</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="city"/>
+                <field name="category_ids"/>
+                <filter string="Verified" name="verified" domain="[('verified','=',True)]"/>
+                <filter string="Archived" name="archived" domain="[('active','=',False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="City" name="group_city" context="{'group_by':'city'}"/>
+                    <filter string="Verified" name="group_verified" context="{'group_by':'verified'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bahun_priest" model="ir.actions.act_window">
+        <field name="name">Priests</field>
+        <field name="res_model">bahun.priest</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+</odoo>

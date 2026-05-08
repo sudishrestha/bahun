@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_bahun_root"
+              name="Bahun Baje"
+              sequence="10"
+              web_icon="bahun_priests,static/description/icon.png"/>
+
+    <menuitem id="menu_bahun_priests"
+              name="Priests"
+              parent="menu_bahun_root"
+              action="action_bahun_priest"
+              sequence="10"/>
+
+    <menuitem id="menu_bahun_availability"
+              name="Availability"
+              parent="menu_bahun_root"
+              action="action_bahun_availability"
+              sequence="20"/>
+
+    <menuitem id="menu_bahun_config"
+              name="Configuration"
+              parent="menu_bahun_root"
+              sequence="90"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_bahun_categories"
+              name="Ceremony Categories"
+              parent="menu_bahun_config"
+              action="action_bahun_category"
+              sequence="10"/>
+</odoo>

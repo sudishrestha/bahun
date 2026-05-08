@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cat_marriage" model="bahun.category">
+        <field name="name">Marriage / Bibaha</field>
+        <field name="code">marriage</field>
+        <field name="sequence">10</field>
+        <field name="description">Hindu marriage ceremony.</field>
+    </record>
+    <record id="cat_bratabandha" model="bahun.category">
+        <field name="name">Bratabandha</field>
+        <field name="code">bratabandha</field>
+        <field name="sequence">20</field>
+        <field name="description">Sacred thread / coming-of-age ceremony for boys.</field>
+    </record>
+    <record id="cat_puja" model="bahun.category">
+        <field name="name">Puja</field>
+        <field name="code">puja</field>
+        <field name="sequence">30</field>
+        <field name="description">General worship / puja ceremonies.</field>
+    </record>
+    <record id="cat_shraddha" model="bahun.category">
+        <field name="name">Shraddha</field>
+        <field name="code">shraddha</field>
+        <field name="sequence">40</field>
+        <field name="description">Death anniversary rites.</field>
+    </record>
+    <record id="cat_griha_pravesh" model="bahun.category">
+        <field name="name">Griha Pravesh</field>
+        <field name="code">griha_pravesh</field>
+        <field name="sequence">50</field>
+        <field name="description">House-warming ceremony.</field>
+    </record>
+    <record id="cat_naming" model="bahun.category">
+        <field name="name">Nwaran (Naming)</field>
+        <field name="code">naming</field>
+        <field name="sequence">60</field>
+        <field name="description">Newborn naming ceremony.</field>
+    </record>
+    <record id="cat_pasni" model="bahun.category">
+        <field name="name">Pasni (Annaprasana)</field>
+        <field name="code">pasni</field>
+        <field name="sequence">70</field>
+        <field name="description">First rice-feeding ceremony.</field>
+    </record>
+</odoo>

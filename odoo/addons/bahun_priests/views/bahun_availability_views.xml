@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bahun_availability_tree" model="ir.ui.view">
+        <field name="name">bahun.availability.tree</field>
+        <field name="model">bahun.availability</field>
+        <field name="arch" type="xml">
+            <tree string="Availability" editable="bottom">
+                <field name="priest_id"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <field name="status"/>
+                <field name="note"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bahun_availability_calendar" model="ir.ui.view">
+        <field name="name">bahun.availability.calendar</field>
+        <field name="model">bahun.availability</field>
+        <field name="arch" type="xml">
+            <calendar string="Availability"
+                      date_start="start_datetime"
+                      date_stop="end_datetime"
+                      color="priest_id"
+                      mode="week">
+                <field name="priest_id"/>
+                <field name="status"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_bahun_availability_search" model="ir.ui.view">
+        <field name="name">bahun.availability.search</field>
+        <field name="model">bahun.availability</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="priest_id"/>
+                <filter string="Available" name="available" domain="[('status','=','available')]"/>
+                <filter string="Blocked" name="blocked" domain="[('status','=','blocked')]"/>
+                <filter string="Booked" name="booked" domain="[('status','=','booked')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Priest" name="group_priest" context="{'group_by':'priest_id'}"/>
+                    <filter string="Status" name="group_status" context="{'group_by':'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bahun_availability" model="ir.actions.act_window">
+        <field name="name">Availability</field>
+        <field name="res_model">bahun.availability</field>
+        <field name="view_mode">calendar,tree</field>
+    </record>
+</odoo>

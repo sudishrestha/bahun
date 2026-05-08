@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bahun_category_user,bahun.category.user,model_bahun_category,base.group_user,1,0,0,0
+access_bahun_category_admin,bahun.category.admin,model_bahun_category,base.group_system,1,1,1,1
+access_bahun_priest_user,bahun.priest.user,model_bahun_priest,base.group_user,1,1,1,0
+access_bahun_priest_admin,bahun.priest.admin,model_bahun_priest,base.group_system,1,1,1,1
+access_bahun_priest_pricing_user,bahun.priest.pricing.user,model_bahun_priest_pricing,base.group_user,1,1,1,1
+access_bahun_priest_pricing_admin,bahun.priest.pricing.admin,model_bahun_priest_pricing,base.group_system,1,1,1,1
+access_bahun_availability_user,bahun.availability.user,model_bahun_availability,base.group_user,1,1,1,1
+access_bahun_availability_admin,bahun.availability.admin,model_bahun_availability,base.group_system,1,1,1,1

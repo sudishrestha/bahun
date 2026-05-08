@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bahun_category_tree" model="ir.ui.view">
+        <field name="name">bahun.category.tree</field>
+        <field name="model">bahun.category</field>
+        <field name="arch" type="xml">
+            <tree string="Ceremony Categories">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bahun_category_form" model="ir.ui.view">
+        <field name="name">bahun.category.form</field>
+        <field name="model">bahun.category</field>
+        <field name="arch" type="xml">
+            <form string="Ceremony Category">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Marriage"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="color" widget="color_picker"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" placeholder="What is this ceremony?"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bahun_category_search" model="ir.ui.view">
+        <field name="name">bahun.category.search</field>
+        <field name="model">bahun.category</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter string="Archived" name="archived" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bahun_category" model="ir.actions.act_window">
+        <field name="name">Ceremony Categories</field>
+        <field name="res_model">bahun.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

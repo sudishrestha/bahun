@@ -1,0 +1,108 @@
+name: bahun-baje
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: bahun-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_USER: ${POSTGRES_USER:-odoo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-odoo}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-odoo}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - bahun
+
+  odoo:
+    image: odoo:17
+    container_name: bahun-odoo
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: ${POSTGRES_USER:-odoo}
+      PASSWORD: ${POSTGRES_PASSWORD:-odoo}
+    volumes:
+      - odoo_data:/var/lib/odoo
+      - ./odoo/config:/etc/odoo
+      - ./odoo/addons:/mnt/extra-addons
+    ports:
+      - "7169:8069"   # Odoo web (admin)
+      - "7172:8072"   # longpolling
+    networks:
+      - bahun
+
+  minio:
+    image: minio/minio:latest
+    container_name: bahun-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-bahunadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-bahunadmin123}
+    volumes:
+      - minio_data:/data
+    ports:
+      - "9000:9000"   # S3 API
+      - "9001:9001"   # web console
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - bahun
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: bahun-frontend
+    restart: unless-stopped
+    ports:
+      - "8330:80"
+    networks:
+      - bahun
+
+  # --- Optional services (enable when ready) -------------------------------
+  # notifier:
+  #   build:
+  #     context: ./services/notifier
+  #   container_name: bahun-notifier
+  #   restart: unless-stopped
+  #   env_file: .env
+  #   depends_on:
+  #     - db
+  #   networks:
+  #     - bahun
+  #
+  # nominatim:
+  #   image: mediagis/nominatim:4.4
+  #   container_name: bahun-nominatim
+  #   restart: unless-stopped
+  #   environment:
+  #     PBF_URL: https://download.geofabrik.de/asia/nepal-latest.osm.pbf
+  #     REPLICATION_URL: https://download.geofabrik.de/asia/nepal-updates/
+  #   volumes:
+  #     - nominatim_data:/var/lib/postgresql/14/main
+  #   ports:
+  #     - "8080:8080"
+  #   networks:
+  #     - bahun
+
+volumes:
+  db_data:
+  odoo_data:
+  minio_data:
+  # nominatim_data:
+
+networks:
+  bahun:
+    driver: bridge
